@@ -1,0 +1,240 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #EAD8C0;
+    margin: 0;
+}
+
+/* Header */
+header {
+    background-color: #5C3832;
+    color: white;
+    padding: 10px 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.3rem;
+}
+
+/* Menu */
+.menu {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu a,
+.menu a:visited,
+.menu a:hover,
+.menu a:active {
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    display: block;
+}
+
+/* Dropdown Menu */
+.dropdown {
+    display: none;
+    position: absolute;
+    background-color: #361500;
+    list-style: none;
+    padding: 5px 0;
+    margin: 0;
+    min-width: 160px;
+    top: 100%;
+    right: 0;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.dropdown li {
+    margin: 0;
+}
+
+.dropdown li a {
+    padding: 12px 15px;
+    color: white;
+    display: block;
+    transition: background 0.3s;
+}
+
+.dropdown li a:hover,
+.dropdown li a:focus {
+    background-color: #5c2f0c;
+}
+
+.menu li:hover .dropdown,
+.menu li:focus-within .dropdown {
+    display: block;
+}
+
+/* Mobile Menu Toggle */
+.nav-toggle {
+    display: none;
+}
+
+.navicon {
+    display: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Roasted_coffee_beans.jpg/1200px-Roasted_coffee_beans.jpg') center/cover no-repeat;
+    color: white;
+    padding: 50px;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.hero .overlay {
+    position: relative;
+    z-index: 1;
+}
+
+/* Products Grid */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.item {
+    background-color: #ffffff;
+    color: #5c4033;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.item img {
+    width: 100%;
+    height: 200px;
+    display: block;
+    object-fit: cover;
+}
+
+.item span {
+    display: block;
+    padding: 8px;
+    font-weight: bold;
+    color: #5c4033;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Contact Section */
+.contact {
+    background-color: #f2e8dc;
+    padding: 20px;
+    text-align: center;
+}
+
+.contact a {
+    color: #5c4033;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #5C3832;
+    color: white;
+}
+
+.social-media {
+    margin-top: 5px;
+}
+
+.social-media a {
+    color: #FFFBF1;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+/* Mobile Styles */
+@media (max-width: 480px) {
+    .products {
+        grid-template-columns: 1fr;
+        max-width: 90%;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        background-color: #361500;
+        width: 100%;
+    }
+
+    .nav-toggle:checked + .navicon + .menu {
+        display: flex;
+    }
+
+    .navicon {
+        display: block;
+        margin-left: auto;
+    }
+
+    .menu li:hover .dropdown {
+        display: none;
+    }
+
+    .menu li:focus-within .dropdown {
+        display: block;
+    }
+
+    /* Make dropdown items bigger for touch */
+    .dropdown li a {
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+}
+
+/* Tablet Styles */
+@media (min-width: 481px) and (max-width: 768px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop Styles */
+@media (min-width: 769px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
